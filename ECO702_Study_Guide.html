@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO702 Exam Crash Course v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--card:#12182b;--accent:#6c5ce7;--accent2:#00cec9;--accent3:#fd79a8;--accent4:#fdcb6e;--text:#e0e6f0;--dim:#7f8c9b;--success:#00b894;--danger:#e74c3c;--border:rgba(108,92,231,.2)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:2.4em;font-weight:800;background:linear-gradient(135deg,#6c5ce7,#00cec9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;margin-bottom:10px}
+.subtitle{text-align:center;color:var(--dim);margin-bottom:30px;font-size:1.1em}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:30px;position:sticky;top:0;z-index:100;background:var(--bg);padding:15px 0;border-bottom:1px solid var(--border)}
+.nav button{padding:8px 16px;border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--text);cursor:pointer;font-size:.85em;transition:all .3s}
+.nav button:hover,.nav button.active{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px);box-shadow:0 4px 15px rgba(108,92,231,.4)}
+.topic{display:none;animation:fadeIn .5s}.topic.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px;transition:all .3s}
+.card:hover{border-color:var(--accent);box-shadow:0 8px 30px rgba(108,92,231,.15)}
+.card h2{font-size:1.5em;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.card h3{color:var(--accent2);font-size:1.15em;margin:22px 0 10px}
+.emoji{font-size:1.3em}
+.key-point{background:rgba(108,92,231,.1);border-left:4px solid var(--accent);padding:15px 20px;border-radius:0 12px 12px 0;margin:12px 0}
+.formula-box{background:rgba(0,206,201,.08);border:1px solid rgba(0,206,201,.3);border-radius:12px;padding:18px;margin:12px 0;font-family:'Courier New',monospace;font-size:1.05em;text-align:center}
+.graph-container{background:rgba(253,203,110,.05);border:1px solid rgba(253,203,110,.2);border-radius:12px;padding:20px;margin:15px 0}
+.graph-container svg{display:block;margin:0 auto}
+.graph-explain{background:rgba(108,92,231,.08);border-radius:10px;padding:15px;margin-top:12px;font-size:.95em;line-height:1.9}
+.graph-explain .ge-step{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.ge-num{background:var(--accent2);color:#000;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8em;flex-shrink:0;margin-top:2px}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.comparison>div{background:rgba(108,92,231,.06);border-radius:12px;padding:18px;border:1px solid var(--border)}
+.comparison h4{color:var(--accent2);margin-bottom:8px;font-size:1em}
+.analogy{background:linear-gradient(135deg,rgba(253,121,168,.08),rgba(108,92,231,.08));border:1px solid rgba(253,121,168,.2);border-radius:12px;padding:18px;margin:12px 0}
+.analogy::before{content:"💡 Real-Life Analogy: ";font-weight:700;color:var(--accent3)}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.quiz-q{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:12px 0}
+.quiz-q h4{color:var(--accent4);margin-bottom:12px}
+.quiz-q .answer{display:none;background:rgba(0,184,148,.1);border:1px solid rgba(0,184,148,.3);border-radius:8px;padding:15px;margin-top:12px;animation:fadeIn .3s}
+.quiz-q .answer.show{display:block}
+.reveal-btn{padding:8px 20px;border:1px solid var(--accent2);border-radius:8px;background:transparent;color:var(--accent2);cursor:pointer;font-size:.9em;transition:all .3s}
+.reveal-btn:hover{background:var(--accent2);color:var(--bg)}
+.step{display:flex;gap:12px;margin:10px 0;align-items:flex-start}
+.step-num{background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:rgba(108,92,231,.2);padding:10px;text-align:left;border:1px solid var(--border)}
+td{padding:10px;border:1px solid var(--border)}
+tr:hover td{background:rgba(108,92,231,.05)}
+.progress-bar{width:100%;height:6px;background:var(--card);border-radius:3px;margin:20px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width .5s}
+.tip{background:rgba(253,203,110,.1);border:1px solid rgba(253,203,110,.3);border-radius:10px;padding:14px;margin:10px 0;font-size:.95em}
+.tip::before{content:"📝 Exam Tip: ";font-weight:700;color:var(--accent4)}
+.cheat-sheet{background:rgba(0,184,148,.08);border:1px solid rgba(0,184,148,.2);border-radius:12px;padding:18px;margin:12px 0}
+.graph-reading{background:rgba(253,121,168,.06);border:1px solid rgba(253,121,168,.2);border-radius:12px;padding:18px;margin:12px 0}
+.graph-reading::before{content:"📊 How to Read This Graph: ";font-weight:700;color:var(--accent3);display:block;margin-bottom:8px}
+@media(max-width:768px){.comparison{grid-template-columns:1fr}h1{font-size:1.8em}.nav button{font-size:.75em;padding:6px 12px}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎓 ECO702 Exam Crash Course</h1>
+<p class="subtitle">Your Visual & Interactive Guide — Explained Like You're 5 🍕</p>
+<div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+
+<div class="nav" id="topnav">
+<button class="active" onclick="showTopic('overview')">📋 Overview</button>
+<button onclick="showTopic('graphs101')">📊 Graphs 101</button>
+<button onclick="showTopic('t1')">📉 Demand</button>
+<button onclick="showTopic('t2')">📈 Supply & Costs</button>
+<button onclick="showTopic('t3')">⚖️ Equilibrium</button>
+<button onclick="showTopic('t4')">🏢 Market Structures</button>
+<button onclick="showTopic('t5')">🎮 Game Theory</button>
+<button onclick="showTopic('t6')">🌱 Growth & Failure</button>
+<button onclick="showTopic('formulas')">📐 Cheat Sheet</button>
+<button onclick="showTopic('practice')">✏️ Practice Qs</button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="topic active" id="overview">
+<div class="card">
+<h2><span class="emoji">🎯</span> Your Exam at a Glance</h2>
+<table>
+<tr><th>Detail</th><th>Info</th></tr>
+<tr><td>Format</td><td><strong>2-hour Open Book Test</strong> (you can use your notes!)</td></tr>
+<tr><td>When</td><td>Week 8 — W/C 23 March 2026</td></tr>
+<tr><td>Weight</td><td>50% of your module grade</td></tr>
+<tr><td>Content</td><td>Weeks 1-6 only (Microeconomics)</td></tr>
+<tr><td>What to expect</td><td>Number problems + explain concepts + draw/read diagrams</td></tr>
+</table>
+</div>
+<div class="card">
+<h2><span class="emoji">🗺️</span> The Big Picture — Economics in 30 Seconds</h2>
+<p>Imagine you want to sell lemonade. That's literally ALL of economics:</p>
+<div class="step"><div class="step-num">1</div><div><strong>DEMAND</strong> — Who wants your lemonade? How badly? Will they still buy if you raise prices?</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>SUPPLY</strong> — How much does it cost YOU to make it? Lemons, cups, your time?</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>EQUILIBRIUM</strong> — The "sweet spot" price where you sell exactly what people want to buy.</div></div>
+<div class="step"><div class="step-num">4</div><div><strong>MARKET STRUCTURES</strong> — Are you the ONLY lemonade stand? Or one of 100?</div></div>
+<div class="step"><div class="step-num">5</div><div><strong>GAME THEORY</strong> — There are 2-3 rival stands. Do you cooperate or start a price war?</div></div>
+<div class="step"><div class="step-num">6</div><div><strong>GROWTH & FAILURE</strong> — Your stand grows. When does the market need the government to step in?</div></div>
+<div class="tip">Since it's open-book, you DON'T need to memorise. You need to <strong>understand the logic</strong> so you can quickly find and apply concepts. This guide teaches you the WHY behind everything.</div>
+</div>
+<div class="card">
+<h2><span class="emoji">⚡</span> Tonight's Study Plan</h2>
+<div class="step"><div class="step-num">1</div><div><strong>START HERE → "Graphs 101" tab</strong> (15 min) — Learn how to read economics graphs. This unlocks everything else.</div></div>
+<div class="step"><div class="step-num">2</div><div><strong>Read each topic tab left to right</strong> (1 hour) — Focus on the 💡 analogies and 📊 graph explanations.</div></div>
+<div class="step"><div class="step-num">3</div><div><strong>Formula Cheat Sheet</strong> (15 min) — Print or bookmark. This is your open-book lifeline.</div></div>
+<div class="step"><div class="step-num">4</div><div><strong>Practice Questions</strong> (30 min) — Try before clicking "Show Answer".</div></div>
+</div>
+</div>
+
+<!-- GRAPHS 101 -->
+<div class="topic" id="graphs101">
+<div class="card">
+<h2><span class="emoji">📊</span> Graphs 101: How to Read ANY Economics Graph</h2>
+<p>Before we dive into economics, let's learn the ONE skill that makes everything click: <strong>reading graphs</strong>. Every economics graph follows the same pattern. Once you get it here, you'll never struggle again.</p>
+
+<h3>Rule 1: Every Graph Has Two Axes (Lines)</h3>
+<div class="graph-container">
+<svg viewBox="0 0 420 320" width="420">
+<defs><marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="260" x2="390" y2="260" stroke="#00cec9" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="70" y1="260" x2="70" y2="30" stroke="#fd79a8" stroke-width="3" marker-end="url(#arr)"/>
+<text x="230" y="295" fill="#00cec9" text-anchor="middle" font-size="16" font-weight="bold">→ Horizontal axis (X) = QUANTITY</text>
+<text x="28" y="150" fill="#fd79a8" text-anchor="middle" font-size="14" font-weight="bold" transform="rotate(-90,28,150)">↑ Vertical axis (Y) = PRICE</text>
+<text x="85" y="278" fill="#fdcb6e" font-size="14" font-weight="bold">0 (Origin)</text>
+<text x="150" y="248" fill="#7f8c9b" font-size="12">low</text>
+<text x="340" y="248" fill="#7f8c9b" font-size="12">high</text>
+<text x="78" y="220" fill="#7f8c9b" font-size="12">low</text>
+<text x="78" y="60" fill="#7f8c9b" font-size="12">high</text>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>Think of it like a map:</strong><br>
+• The <span style="color:#fd79a8">pink vertical line (↑)</span> = <strong>PRICE</strong>. Higher up = more expensive.<br>
+• The <span style="color:#00cec9">teal horizontal line (→)</span> = <strong>QUANTITY</strong>. Further right = more stuff being bought/sold.<br>
+• The <strong>corner where they meet</strong> = zero. No price, no quantity.<br><br>
+<strong>That's it!</strong> In economics, almost EVERY graph has Price going up (↑) and Quantity going right (→). Once you know that, you're 80% there. 🎉
+</div>
+
+<h3>Rule 2: A Curve/Line Shows a Relationship</h3>
+<p>When you see a line on the graph, it's telling you: <strong>"for THIS price, people will buy THIS much."</strong></p>
+
+<div class="graph-container">
+<svg viewBox="0 0 420 320" width="420">
+<defs><marker id="arr2" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="260" x2="390" y2="260" stroke="#7f8c9b" stroke-width="2" marker-end="url(#arr2)"/>
+<line x1="70" y1="260" x2="70" y2="30" stroke="#7f8c9b" stroke-width="2" marker-end="url(#arr2)"/>
+<text x="230" y="290" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="25" y="150" fill="#7f8c9b" text-anchor="middle" font-size="13" transform="rotate(-90,25,150)">Price</text>
+<!-- Demand line -->
+<line x1="100" y1="60" x2="360" y2="240" stroke="#6c5ce7" stroke-width="3"/>
+<text x="365" y="245" fill="#6c5ce7" font-size="14" font-weight="bold">D</text>
+<!-- Point A -->
+<circle cx="160" cy="100" r="7" fill="#fd79a8"/>
+<text x="170" y="95" fill="#fd79a8" font-size="12" font-weight="bold">A: Price=£8, Qty=20</text>
+<line x1="70" y1="100" x2="160" y2="100" stroke="#fd79a8" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="48" y="104" fill="#fd79a8" font-size="11">£8</text>
+<line x1="160" y1="100" x2="160" y2="260" stroke="#fd79a8" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="155" y="275" fill="#fd79a8" font-size="11">20</text>
+<!-- Point B -->
+<circle cx="290" cy="190" r="7" fill="#00cec9"/>
+<text x="195" y="210" fill="#00cec9" font-size="12" font-weight="bold">B: Price=£3, Qty=60</text>
+<line x1="70" y1="190" x2="290" y2="190" stroke="#00cec9" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="48" y="194" fill="#00cec9" font-size="11">£3</text>
+<line x1="290" y1="190" x2="290" y2="260" stroke="#00cec9" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="285" y="275" fill="#00cec9" font-size="11">60</text>
+</svg>
+</div>
+<div class="graph-explain">
+<strong>How to read any point on a graph:</strong>
+<div class="ge-step"><div class="ge-num">1</div><div>Pick a dot on the line (like <span style="color:#fd79a8">Point A</span>)</div></div>
+<div class="ge-step"><div class="ge-num">2</div><div>Draw an imaginary line LEFT to the vertical axis → that tells you the <strong>PRICE</strong> (£8)</div></div>
+<div class="ge-step"><div class="ge-num">3</div><div>Draw an imaginary line DOWN to the horizontal axis → that tells you the <strong>QUANTITY</strong> (20)</div></div>
+<div class="ge-step"><div class="ge-num">4</div><div>So Point A says: <em>"When the price is £8, people buy 20 units"</em></div></div>
+<div class="ge-step"><div class="ge-num">5</div><div>Now look at <span style="color:#00cec9">Point B</span>: Price dropped to £3, and people now buy 60 units. <strong>Lower price = more buying!</strong></div></div>
+</div>
+
+<h3>Rule 3: "Shifting" vs "Moving Along"</h3>
+<p>This sounds confusing but it's actually dead simple:</p>
+<div class="comparison">
+<div>
+<h4>🏃 Moving ALONG the line</h4>
+<p>= Sliding from Point A to Point B on the SAME line</p>
+<p>= The <strong>price changed</strong> (and nothing else)</p>
+<p>Think: you're walking along a road</p>
+</div>
+<div>
+<h4>🚚 SHIFTING the whole line</h4>
+<p>= The ENTIRE line moves left or right</p>
+<p>= Something ELSE changed (income, tastes, etc.)</p>
+<p>Think: someone picked up the road and moved it</p>
+</div>
+</div>
+
+<h3>Rule 4: Triangles = Surplus (Bonus/Savings)</h3>
+<p>When the exam asks about "consumer surplus" or "producer surplus", they just want you to find a <strong>triangle</strong> on the graph and calculate its area:</p>
+<div class="formula-box">Area of a triangle = ½ × base × height<br><small>That's the ONLY maths you need for surplus questions!</small></div>
+<div class="tip">When you see a graph in the exam, ALWAYS start by asking: (1) What's on each axis? (2) What does the line SLOPE tell me? (3) Where do the lines cross? You'll get most marks just from this.</div>
+</div>
+</div>
+
+<!-- TOPIC 1: DEMAND & ELASTICITY -->
+<div class="topic" id="t1">
+<div class="card">
+<h2><span class="emoji">📉</span> Topic 1: Demand & Elasticity</h2>
+
+<h3>What is "Demand"? 🛒</h3>
+<p>Demand is NOT just "wanting" something. It means you <strong>WANT it AND can AFFORD it</strong>.</p>
+<div class="analogy">You might WANT a Lamborghini (wanting ✅), but can you actually buy one? Probably not (afford ❌). So that's NOT demand. But wanting a coffee AND having £3 in your pocket? THAT is demand.</div>
+
+<h3>The Law of Demand ⬇️</h3>
+<div class="key-point">
+<strong>When the price goes UP ⬆️ → people buy LESS ⬇️</strong><br>
+<strong>When the price goes DOWN ⬇️ → people buy MORE ⬆️</strong><br>
+That's it. That's the whole law. Price and quantity move in OPPOSITE directions.
+</div>
+
+<h3>WHY does this happen? Three reasons:</h3>
+
+<p><strong>1. Diminishing Marginal Utility 🍕</strong></p>
+<p>"Utility" = happiness. "Marginal" = the next one. "Diminishing" = getting smaller.</p>
+<p>So: <strong>"The happiness from the NEXT one keeps getting smaller."</strong></p>
+<table>
+<tr><th>Slice #</th><th>How happy?</th><th>Would you pay...</th></tr>
+<tr><td>🍕 1st slice</td><td>🤩🤩🤩🤩🤩 AMAZING</td><td>£5? Yes!</td></tr>
+<tr><td>🍕 2nd slice</td><td>🤩🤩🤩 Great</td><td>£4? Sure</td></tr>
+<tr><td>🍕 3rd slice</td><td>🤩 Okay</td><td>£2? Maybe</td></tr>
+<tr><td>🍕 4th slice</td><td>😐 Meh</td><td>£1? Only if cheap</td></tr>
+<tr><td>🍕 5th slice</td><td>🤢 No thanks</td><td>£0? Still no</td></tr>
+</table>
+<p><strong>Connection to demand curve:</strong> Since each extra unit makes you LESS happy, you're only willing to pay LESS for it. So more quantity = lower price = the curve slopes DOWN. ✅</p>
+
+<p><strong>2. Substitution Effect ☕→🍵</strong></p>
+<div class="analogy">Coffee goes from £2 to £5. What do you do? Switch to tea! When something gets expensive, you swap to a cheaper alternative. So you buy LESS of the expensive thing.</div>
+
+<p><strong>3. Income Effect 💰</strong></p>
+<div class="analogy">You have £20 for lunch. If the sandwich price doubles from £5 to £10, your £20 now buys LESS food overall. You feel "poorer" even though your income didn't change. So you buy less.</div>
+
+<h3>The Demand Curve — Read It Together 📊</h3>
+<div class="graph-container">
+<svg viewBox="0 0 440 330" width="440">
+<defs><marker id="ad" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="270" x2="410" y2="270" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ad)"/>
+<line x1="70" y1="270" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ad)"/>
+<text x="240" y="300" fill="#7f8c9b" text-anchor="middle" font-size="14">Quantity (how many people buy)</text>
+<text x="22" y="150" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,150)">Price (£)</text>
+<line x1="100" y1="50" x2="380" y2="250" stroke="#6c5ce7" stroke-width="3"/>
+<text x="385" y="255" fill="#6c5ce7" font-size="14" font-weight="bold">D</text>
+<circle cx="150" cy="83" r="6" fill="#fd79a8"/>
+<text x="160" y="75" fill="#fd79a8" font-size="11" font-weight="600">😱 "Price is £8 → only 20 people buy"</text>
+<line x1="70" y1="83" x2="150" y2="83" stroke="#fd79a8" stroke-width="1" stroke-dasharray="4"/>
+<text x="52" y="87" fill="#fd79a8" font-size="11">£8</text>
+<line x1="150" y1="83" x2="150" y2="270" stroke="#fd79a8" stroke-width="1" stroke-dasharray="4"/>
+<text x="145" y="285" fill="#fd79a8" font-size="11">20</text>
+<circle cx="310" cy="190" r="6" fill="#00cec9"/>
+<text x="175" y="210" fill="#00cec9" font-size="11" font-weight="600">😊 "Price drops to £3 → 60 people buy!"</text>
+<line x1="70" y1="190" x2="310" y2="190" stroke="#00cec9" stroke-width="1" stroke-dasharray="4"/>
+<text x="52" y="194" fill="#00cec9" font-size="11">£3</text>
+<line x1="310" y1="190" x2="310" y2="270" stroke="#00cec9" stroke-width="1" stroke-dasharray="4"/>
+<text x="305" y="285" fill="#00cec9" font-size="11">60</text>
+<text x="260" y="115" fill="#fdcb6e" font-size="13" font-weight="bold">↘ Slopes DOWN</text>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>Read it like a story:</strong> Start at the <span style="color:#fd79a8">pink dot</span> on top. When your lemonade costs £8, only 20 brave souls buy it. Now slide down the line to the <span style="color:#00cec9">teal dot</span>. You dropped the price to £3 — suddenly 60 people are lining up! <strong>The line slopes DOWN because lower prices attract more buyers.</strong> That's the demand curve. 🎉
+</div>
+
+<h3>What SHIFTS the Demand Curve? 🚚</h3>
+<p>Remember: price changes = slide along the SAME curve. But these things move the WHOLE curve:</p>
+<table>
+<tr><th>Factor</th><th>What happens</th><th>Example</th></tr>
+<tr><td><strong>Income ⬆️</strong></td><td>Demand shifts RIGHT (buy more)</td><td>Got a raise → eat out more</td></tr>
+<tr><td><strong>Income ⬇️</strong></td><td>Demand shifts LEFT (buy less)</td><td>Lost your job → cook at home</td></tr>
+<tr><td><strong>Substitute price ⬆️</strong></td><td>Your product's demand shifts RIGHT</td><td>Pepsi price ⬆️ → more people buy Coke</td></tr>
+<tr><td><strong>Complement price ⬆️</strong></td><td>Your product's demand shifts LEFT</td><td>Printer ink costs ⬆️ → fewer people buy printers</td></tr>
+<tr><td><strong>Tastes/fashion</strong></td><td>Demand shifts RIGHT if trendy</td><td>Celebrity endorsement → everyone wants it</td></tr>
+</table>
+<div class="analogy">Think of it this way: the price is already ON the graph (it moves you along the line). Everything ELSE that changes people's buying habits pushes the whole line to a new position.</div>
+
+<h3>Normal vs Inferior Goods 🛍️</h3>
+<div class="comparison">
+<div>
+<h4>Normal Good 📱</h4>
+<p>Income goes UP → you buy MORE of it</p>
+<p>Examples: restaurant meals, iPhones, holidays</p>
+<p><em>Income elasticity: POSITIVE</em></p>
+</div>
+<div>
+<h4>Inferior Good 🍜</h4>
+<p>Income goes UP → you buy LESS of it (you upgrade!)</p>
+<p>Examples: instant noodles, bus tickets (switch to Uber), cheap clothes</p>
+<p><em>Income elasticity: NEGATIVE</em></p>
+</div>
+</div>
+
+<h3>Substitutes & Complements 🔗</h3>
+<div class="comparison">
+<div>
+<h4>Substitutes = Alternatives ↔️</h4>
+<p>Goods that REPLACE each other</p>
+<p>Pepsi & Coke, butter & margarine, Uber & taxi</p>
+<p>Price of A ⬆️ → demand for B ⬆️</p>
+<p><em>Cross elasticity: POSITIVE</em></p>
+</div>
+<div>
+<h4>Complements = BFFs 👫</h4>
+<p>Goods that GO TOGETHER</p>
+<p>Peanut butter & jelly, phones & cases, cars & petrol</p>
+<p>Price of A ⬆️ → demand for B ⬇️</p>
+<p><em>Cross elasticity: NEGATIVE</em></p>
+</div>
+</div>
+
+<h3>Elasticity: How Sensitive Are Your Customers? 🎚️</h3>
+<div class="analogy">Imagine you have a volume dial on a speaker. Turn the dial (= change the price). Elasticity tells you: does the music (= sales) change A LOT or barely at all?</div>
+
+<div class="formula-box">
+<strong>Price Elasticity of Demand (PED)</strong><br><br>
+= % Change in Quantity ÷ % Change in Price<br><br>
+<small>% Change = [(New - Old) ÷ Old] × 100</small>
+</div>
+
+<h3>What the Number Means (This is KEY 🔑)</h3>
+<table>
+<tr><th>If |PED| is...</th><th>Demand is...</th><th>Plain English</th><th>Business decision</th></tr>
+<tr><td><strong>> 1</strong></td><td>🏃 <strong>ELASTIC</strong></td><td>Customers care A LOT about price. Small price change = BIG sales change.</td><td>LOWER prices → more revenue</td></tr>
+<tr><td><strong>= 1</strong></td><td>⚖️ <strong>UNIT ELASTIC</strong></td><td>Perfectly balanced.</td><td>Revenue stays the same</td></tr>
+<tr><td><strong>< 1</strong></td><td>🧱 <strong>INELASTIC</strong></td><td>Customers DON'T care much about price. Even big price changes barely affect sales.</td><td>RAISE prices → more revenue</td></tr>
+</table>
+<div class="analogy">
+<strong>Elastic example:</strong> Movie tickets. Price goes up? "Nah, I'll just watch Netflix." Customers flee! 🏃<br>
+<strong>Inelastic example:</strong> Petrol/insulin. Price goes up? "I NEED this, I'll pay whatever." Customers stay. 🧱
+</div>
+
+<h3>Worked Example: Calculating PED 🧮</h3>
+<div class="key-point">
+<strong>Question:</strong> A fishball soup vendor raises his price from $3 to $3.50. Sales fall by half (50%). What's the PED?<br><br>
+<strong>Step 1:</strong> % change in price = [(3.50 - 3) ÷ 3] × 100 = <strong>16.7%</strong><br>
+<strong>Step 2:</strong> % change in quantity = <strong>-50%</strong><br>
+<strong>Step 3:</strong> PED = -50% ÷ 16.7% = <strong>-3</strong> (absolute value = 3)<br>
+<strong>Step 4:</strong> |PED| = 3, which is > 1, so demand is <strong>ELASTIC</strong><br>
+<strong>Conclusion:</strong> This vendor should <strong>LOWER</strong> prices to increase revenue! 💡
+</div>
+
+<h3>Other Elasticities (Same idea, different dials 🎚️)</h3>
+<div class="formula-box">
+<strong>Income Elasticity</strong> = % ΔQuantity ÷ % ΔIncome<br>
+<small>Positive → Normal good | Negative → Inferior good | > 1 → Luxury</small><br><br>
+<strong>Cross Elasticity</strong> = % ΔQuantity of Good A ÷ % ΔPrice of Good B<br>
+<small>Positive → Substitutes | Negative → Complements</small>
+</div>
+<div class="tip">Elasticity questions are almost GUARANTEED on the exam. Always: (1) calculate the number, (2) say whether it's elastic/inelastic/unit elastic, (3) explain what that means for the business.</div>
+</div>
+</div>
+
+<!-- TOPIC 2: SUPPLY & COSTS -->
+<div class="topic" id="t2">
+<div class="card">
+<h2><span class="emoji">📈</span> Topic 2: Supply & Costs</h2>
+
+<h3>What is Supply? 🏭</h3>
+<p><strong>Supply</strong> = what firms are willing and able to <strong>produce and sell</strong> at a given price.</p>
+<div class="key-point"><strong>Law of Supply: When the price goes UP ⬆️ → firms produce MORE ⬆️</strong><br>Why? Higher prices = more profit = "Yes please, let me make more of these!" The supply curve slopes UPWARD. ↗️</div>
+<div class="analogy">If someone offered you £5/hour to wash dishes, you'd do maybe 1 hour. If they offered £50/hour? You'd wash dishes all day! That's the law of supply — higher payment motivates more supply.</div>
+
+<h3>The Supply Curve 📊</h3>
+<div class="graph-container">
+<svg viewBox="0 0 440 320" width="440">
+<defs><marker id="as" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="270" x2="410" y2="270" stroke="#7f8c9b" stroke-width="2" marker-end="url(#as)"/>
+<line x1="70" y1="270" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#as)"/>
+<text x="240" y="300" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="22" y="150" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,150)">Price (£)</text>
+<line x1="100" y1="250" x2="370" y2="60" stroke="#00cec9" stroke-width="3"/>
+<text x="375" y="65" fill="#00cec9" font-size="14" font-weight="bold">S</text>
+<circle cx="170" cy="210" r="6" fill="#fd79a8"/>
+<text x="180" y="225" fill="#fd79a8" font-size="11" font-weight="600">Low price → firms make little</text>
+<circle cx="310" cy="100" r="6" fill="#fdcb6e"/>
+<text x="180" y="88" fill="#fdcb6e" font-size="11" font-weight="600">High price → firms make lots! 🤑</text>
+<text x="300" y="180" fill="#00cec9" font-size="13" font-weight="bold">↗️ Slopes UP</text>
+</svg>
+</div>
+<div class="graph-reading">
+This is the OPPOSITE of the demand curve. It slopes <strong>UPWARD</strong> ↗️ from left to right. Why? When prices are high (top of graph), firms are excited to produce more (further right). When prices are low, firms don't bother producing much. <strong>Think: "Pay me more, I'll work harder."</strong>
+</div>
+
+<h3>What Are "Costs"? 💸</h3>
+<p>To understand supply, you MUST understand costs. Here's the family tree of costs:</p>
+<table>
+<tr><th>Cost Type</th><th>Plain English</th><th>Example</th></tr>
+<tr><td>🏠 <strong>Fixed Costs (FC)</strong></td><td>Bills you pay NO MATTER WHAT — even if you sell ZERO</td><td>Rent, insurance, equipment</td></tr>
+<tr><td>🍋 <strong>Variable Costs (VC)</strong></td><td>Costs that go UP when you make MORE</td><td>Ingredients, hourly wages, packaging</td></tr>
+<tr><td>💰 <strong>Total Cost (TC)</strong></td><td>Everything combined = FC + VC</td><td>All your bills</td></tr>
+<tr><td>📊 <strong>Average Total Cost (ATC)</strong></td><td>Cost PER UNIT = TC ÷ Quantity</td><td>"Each lemonade costs me £1.50 to make"</td></tr>
+<tr><td>➕ <strong>Marginal Cost (MC)</strong></td><td>How much does ONE MORE unit cost?</td><td>"Making the 51st lemonade costs me £0.80 extra"</td></tr>
+</table>
+
+<h3>The Law of Diminishing Returns 📉</h3>
+<p>This is a SHORT-RUN concept (when you can't change everything).</p>
+<div class="analogy">You run a small pizza kitchen with 1 oven (FIXED — can't change it overnight). You start hiring workers:<br><br>
+🧑‍🍳 <strong>1 worker</strong> — Makes 10 pizzas/hour. Great!<br>
+🧑‍🍳🧑‍🍳 <strong>2 workers</strong> — Together make 22 pizzas (extra 12). Even better! They split tasks.<br>
+🧑‍🍳🧑‍🍳🧑‍🍳 <strong>3 workers</strong> — Now make 30 pizzas (extra 8). Still good but... getting crowded.<br>
+🧑‍🍳🧑‍🍳🧑‍🍳🧑‍🍳 <strong>4 workers</strong> — Make 34 pizzas (extra 4). They're bumping into each other near the oven.<br>
+🧑‍🍳🧑‍🍳🧑‍🍳🧑‍🍳🧑‍🍳 <strong>5 workers</strong> — Make 35 pizzas (extra 1). Someone's just standing around.<br><br>
+See how each extra worker adds FEWER pizzas? That's <strong>diminishing returns</strong>. The oven is the bottleneck.</div>
+<div class="key-point"><strong>Why does this matter for costs?</strong> If each extra worker produces LESS, but you still pay them the same wage, then each extra pizza gets MORE expensive to make. That's why the <strong>Marginal Cost curve goes UP</strong> after a certain point.</div>
+
+<h3>The U-Shaped Cost Curves 📊</h3>
+<div class="graph-container">
+<svg viewBox="0 0 440 320" width="440">
+<defs><marker id="ac" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="270" x2="410" y2="270" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ac)"/>
+<line x1="70" y1="270" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ac)"/>
+<text x="240" y="300" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="22" y="150" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,150)">Cost (£)</text>
+<!-- MC curve - U shape -->
+<path d="M 110 180 Q 170 250 220 170 Q 270 70 380 40" stroke="#fd79a8" stroke-width="3" fill="none"/>
+<text x="385" y="38" fill="#fd79a8" font-size="12" font-weight="bold">MC</text>
+<!-- ATC curve -->
+<path d="M 110 130 Q 200 170 240 160 Q 320 140 380 80" stroke="#6c5ce7" stroke-width="3" fill="none"/>
+<text x="385" y="78" fill="#6c5ce7" font-size="12" font-weight="bold">ATC</text>
+<!-- Intersection point -->
+<circle cx="265" cy="153" r="6" fill="#fdcb6e"/>
+<text x="275" y="148" fill="#fdcb6e" font-size="11" font-weight="bold">← MC crosses ATC at its lowest!</text>
+<line x1="265" y1="153" x2="265" y2="270" stroke="#fdcb6e" stroke-width="1" stroke-dasharray="4"/>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>Two curves here:</strong><br>
+• <span style="color:#fd79a8">Pink = Marginal Cost (MC)</span> — first falls (workers are efficient) then rises (diminishing returns kick in). Like a smile shape.<br>
+• <span style="color:#6c5ce7">Purple = Average Total Cost (ATC)</span> — also U-shaped. Falls at first (spreading fixed costs over more units), hits a bottom, then rises.<br>
+• The <span style="color:#fdcb6e">yellow dot</span> is super important: <strong>MC ALWAYS crosses ATC at its LOWEST point</strong>. Think of it like your exam grade average: if your NEXT exam (marginal) is below your average, your average goes down. If it's above, it goes up. MC can only equal ATC at the minimum.<br>
+</div>
+
+<h3>Economies of Scale (Long Run) 🏭</h3>
+<p>In the LONG RUN, firms can change EVERYTHING (bigger factory, more machines). What happens to costs?</p>
+<div class="analogy">Imagine you bake cakes at home — 5 cakes a day, each costs £10 in ingredients and time. Now imagine you open a FACTORY — 5000 cakes a day, but each only costs £2 because you buy flour in bulk, have specialised machines, and workers each do one task. Your average cost DROPPED because you got bigger. That's <strong>economies of scale</strong>. 📉</div>
+<p><strong>Types of economies of scale:</strong></p>
+<ul>
+<li>🔧 <strong>Technical:</strong> Better machines, specialisation ("you do icing, I do baking")</li>
+<li>👔 <strong>Managerial:</strong> Hire specialist managers for finance, marketing, etc.</li>
+<li>📦 <strong>Marketing:</strong> Buy ingredients in BULK = cheaper per unit</li>
+<li>🏦 <strong>Financial:</strong> Big firms borrow money at LOWER interest rates (banks trust them more)</li>
+</ul>
+<p><strong>But!</strong> Get TOO big and costs start RISING again = <strong>diseconomies of scale</strong> (communication breaks down, workers feel like a number, bureaucracy).</p>
+<div class="formula-box"><strong>Minimum Efficient Scale (MES)</strong> = the sweet spot where your average cost is LOWEST. Be here = maximum competitiveness. ✅</div>
+</div>
+</div>
+
+<!-- TOPIC 3: MARKET EQUILIBRIUM -->
+<div class="topic" id="t3">
+<div class="card">
+<h2><span class="emoji">⚖️</span> Topic 3: Market Equilibrium</h2>
+
+<h3>What is Equilibrium? ⚖️</h3>
+<div class="analogy">Imagine a seesaw. One side is buyers (demand), the other is sellers (supply). Equilibrium is when the seesaw is PERFECTLY BALANCED — nobody frustrated, nobody left over. The exact right amount of stuff is sold at the exact right price.</div>
+<div class="key-point"><strong>Equilibrium = where the demand curve and supply curve CROSS.</strong> At this point, the amount people want to buy EQUALS the amount firms want to sell. Everyone's happy.</div>
+
+<h3>The Equilibrium Graph — The MOST Important Graph 📊</h3>
+<div class="graph-container">
+<svg viewBox="0 0 460 360" width="460">
+<defs><marker id="aeq" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="290" x2="420" y2="290" stroke="#7f8c9b" stroke-width="2" marker-end="url(#aeq)"/>
+<line x1="70" y1="290" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#aeq)"/>
+<text x="250" y="325" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="22" y="160" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,160)">Price (£)</text>
+<!-- Demand -->
+<line x1="100" y1="50" x2="390" y2="270" stroke="#6c5ce7" stroke-width="3"/>
+<text x="395" y="275" fill="#6c5ce7" font-size="14" font-weight="bold">D</text>
+<!-- Supply -->
+<line x1="100" y1="270" x2="390" y2="50" stroke="#00cec9" stroke-width="3"/>
+<text x="395" y="55" fill="#00cec9" font-size="14" font-weight="bold">S</text>
+<!-- Equilibrium -->
+<circle cx="245" cy="160" r="9" fill="#fdcb6e" stroke="#fff" stroke-width="2"/>
+<text x="260" y="150" fill="#fdcb6e" font-size="13" font-weight="bold">E</text>
+<line x1="70" y1="160" x2="245" y2="160" stroke="#fdcb6e" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="42" y="164" fill="#fdcb6e" font-size="12" font-weight="bold">P*</text>
+<line x1="245" y1="160" x2="245" y2="290" stroke="#fdcb6e" stroke-width="1.5" stroke-dasharray="5"/>
+<text x="238" y="308" fill="#fdcb6e" font-size="12" font-weight="bold">Q*</text>
+<!-- Consumer surplus triangle -->
+<polygon points="70,50 245,160 70,160" fill="rgba(108,92,231,.15)" stroke="none"/>
+<text x="115" y="120" fill="#6c5ce7" font-size="11" font-weight="600">Consumer</text>
+<text x="115" y="135" fill="#6c5ce7" font-size="11" font-weight="600">Surplus</text>
+<!-- Producer surplus triangle -->
+<polygon points="70,270 245,160 70,160" fill="rgba(0,206,201,.15)" stroke="none"/>
+<text x="105" y="220" fill="#00cec9" font-size="11" font-weight="600">Producer</text>
+<text x="105" y="235" fill="#00cec9" font-size="11" font-weight="600">Surplus</text>
+<!-- Excess supply area -->
+<text x="295" y="80" fill="#e74c3c" font-size="10">If price too HIGH:</text>
+<text x="295" y="95" fill="#e74c3c" font-size="10">SURPLUS (too much stuff)</text>
+<!-- Excess demand area -->
+<text x="295" y="240" fill="#e74c3c" font-size="10">If price too LOW:</text>
+<text x="295" y="255" fill="#e74c3c" font-size="10">SHORTAGE (not enough)</text>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>The story of this graph:</strong><br>
+• The <span style="color:#6c5ce7">purple line (D)</span> slopes DOWN — buyers want more when it's cheap<br>
+• The <span style="color:#00cec9">teal line (S)</span> slopes UP — sellers offer more when the price is high<br>
+• They CROSS at <span style="color:#fdcb6e">point E</span> — this is <strong>EQUILIBRIUM</strong>!<br>
+• At price P*, exactly Q* units are traded. Everyone's happy.<br>
+• The <span style="color:#6c5ce7">purple shaded triangle</span> = <strong>Consumer Surplus</strong> (the "bargain" buyers got — they would've paid more!)<br>
+• The <span style="color:#00cec9">teal shaded triangle</span> = <strong>Producer Surplus</strong> (the "bonus" sellers got — they would've accepted less!)<br>
+</div>
+
+<h3>What Happens When There's NO Equilibrium? 😱</h3>
+<div class="comparison">
+<div>
+<h4>📦 Price Too HIGH → SURPLUS</h4>
+<p>Firms make loads of stuff but nobody wants to buy at that price.</p>
+<p>Shelves are full. What happens? Sellers <strong>CUT prices</strong> to get rid of excess stock.</p>
+<p>Price falls... falls... until equilibrium. ✅</p>
+</div>
+<div>
+<h4>🏃 Price Too LOW → SHORTAGE</h4>
+<p>Everyone wants to buy but there's not enough stuff.</p>
+<p>Queues out the door! What happens? Sellers <strong>RAISE prices</strong> because people are desperate.</p>
+<p>Price rises... rises... until equilibrium. ✅</p>
+</div>
+</div>
+
+<h3>Finding Equilibrium with Equations 🧮</h3>
+<div class="key-point">
+<strong>Step-by-step recipe:</strong><br><br>
+<strong>Given:</strong> Q<sub>D</sub> = 224 - 4P &nbsp;&nbsp; and &nbsp;&nbsp; Q<sub>S</sub> = 12P - 128<br><br>
+<strong>Step 1:</strong> Set them EQUAL → 224 - 4P = 12P - 128<br>
+<strong>Step 2:</strong> Get P on one side → 224 + 128 = 12P + 4P → 352 = 16P<br>
+<strong>Step 3:</strong> Solve → P* = 352 ÷ 16 = <strong>£22</strong> ← that's the equilibrium price!<br>
+<strong>Step 4:</strong> Plug P back in → Q* = 12(22) - 128 = 264 - 128 = <strong>136</strong> ← equilibrium quantity!<br>
+</div>
+
+<h3>Consumer & Producer Surplus 💰</h3>
+<div class="analogy">You'd pay £100 for concert tickets but got them for £60. Your consumer surplus = £40. That's the "yay I saved money!" feeling, measured in pounds. Producers get the same feeling when they sell for more than the minimum they'd accept.</div>
+<div class="formula-box">
+<strong>Consumer Surplus</strong> = Willingness to Pay − Price Actually Paid<br>
+<strong>Producer Surplus</strong> = Price Actually Received − Minimum They'd Accept<br><br>
+Both = <strong>½ × base × height</strong> (area of the triangle on the graph)
+</div>
+
+<h3>Government Intervention 🏛️</h3>
+<div class="comparison">
+<div>
+<h4>⬆️ Price FLOOR (Minimum Price)</h4>
+<p>Government says: "You must charge AT LEAST this much"</p>
+<p>Set <strong>ABOVE</strong> equilibrium (otherwise it doesn't do anything)</p>
+<p>Result: <strong>SURPLUS</strong> — too much supply, not enough demand</p>
+<p>Example: Minimum wage (price of labour). Farmers' guaranteed minimum prices for cheese.</p>
+</div>
+<div>
+<h4>⬇️ Price CEILING (Maximum Price)</h4>
+<p>Government says: "You can't charge MORE than this"</p>
+<p>Set <strong>BELOW</strong> equilibrium</p>
+<p>Result: <strong>SHORTAGE</strong> — too much demand, not enough supply</p>
+<p>Example: Rent controls. Maximum bread prices.</p>
+</div>
+</div>
+<div class="analogy">🧠 Memory trick: A FLOOR is something you stand ON (it's below you, but in economics it holds the price UP). A CEILING is above you (it caps the price, holds it DOWN). Confusing right? Just remember: Floor = minimum = ABOVE equilibrium. Ceiling = maximum = BELOW equilibrium.</div>
+
+<h3>Taxes 💸</h3>
+<div class="key-point">
+<strong>What happens when the government puts a tax on a product?</strong><br><br>
+• It increases the cost for producers → the <strong>supply curve shifts LEFT/UP</strong><br>
+• At the new equilibrium: <strong>Price goes UP, Quantity goes DOWN</strong><br>
+• The tax burden is <strong>shared</strong> between buyers and sellers<br>
+• The <strong>more INELASTIC side pays MORE</strong> of the tax<br><br>
+<em>Think: if customers desperately need the product (inelastic), sellers can pass the tax onto them. If customers can easily switch (elastic), sellers must absorb more of the tax themselves.</em>
+</div>
+<div class="tip">It DOESN'T MATTER whether the tax is levied on buyers or sellers — the result is exactly the same! This is called "tax equivalence."</div>
+</div>
+</div>
+
+<!-- TOPIC 4: MARKET STRUCTURES -->
+<div class="topic" id="t4">
+<div class="card">
+<h2><span class="emoji">🏢</span> Topic 4: Market Structures</h2>
+
+<h3>The Golden Rule of ALL Firms 🏆</h3>
+<div class="formula-box"><strong>Profit is MAXIMISED where MR = MC</strong><br><small>(Marginal Revenue = Marginal Cost)</small><br><br>This works for EVERY type of firm. No exceptions!</div>
+<div class="analogy">Keep selling lemonade as long as the EXTRA money from selling one more cup (MR) is greater than the EXTRA cost of making it (MC). The moment they're equal, STOP. After that, each extra cup would LOSE you money.</div>
+
+<h3>The Four Market Structures — Side by Side</h3>
+<table>
+<tr><th></th><th>Perfect Competition 🌾</th><th>Monopolistic Comp. ☕</th><th>Oligopoly 🚗</th><th>Monopoly ⚡</th></tr>
+<tr><td><strong>How many firms?</strong></td><td>Hundreds/Thousands</td><td>Many</td><td>Few (2-10)</td><td>ONE</td></tr>
+<tr><td><strong>Product</strong></td><td>Identical (wheat, milk)</td><td>Similar but different (cafés)</td><td>Can be either</td><td>Unique, no substitutes</td></tr>
+<tr><td><strong>Can firms enter?</strong></td><td>Yes, freely</td><td>Yes, fairly easy</td><td>Hard (barriers)</td><td>Blocked (huge barriers)</td></tr>
+<tr><td><strong>Price power</strong></td><td>ZERO (price taker)</td><td>A little</td><td>Significant</td><td>Total (price maker)</td></tr>
+<tr><td><strong>Real example</strong></td><td>Farmer selling wheat</td><td>Hairdressers, restaurants</td><td>Supermarkets, airlines</td><td>Local water company</td></tr>
+<tr><td><strong>Long-run profit</strong></td><td>Zero (normal only)</td><td>Zero (normal only)</td><td>Can be abnormal</td><td>Abnormal (supernormal)</td></tr>
+</table>
+
+<h3>Perfect Competition — Deep Dive 🌾</h3>
+<div class="analogy">Imagine you're a wheat farmer. There are thousands of other wheat farmers. Your wheat is identical to theirs. If the market price is £5/kg, that's what you charge. Charge £5.01? Nobody buys from you. Charge £4.99? You're losing money for no reason. You're a <strong>price taker</strong> — you take the price the market gives you.</div>
+<div class="graph-container">
+<svg viewBox="0 0 440 300" width="440">
+<defs><marker id="apc" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="250" x2="410" y2="250" stroke="#7f8c9b" stroke-width="2" marker-end="url(#apc)"/>
+<line x1="70" y1="250" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#apc)"/>
+<text x="240" y="280" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="22" y="140" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,140)">Price / Cost</text>
+<!-- Horizontal demand/price line -->
+<line x1="70" y1="140" x2="400" y2="140" stroke="#6c5ce7" stroke-width="2.5"/>
+<text x="405" y="138" fill="#6c5ce7" font-size="11" font-weight="bold">D=AR=MR=P</text>
+<!-- MC curve -->
+<path d="M 120 200 Q 180 230 230 140 Q 270 70 350 30" stroke="#fd79a8" stroke-width="2.5" fill="none"/>
+<text x="355" y="28" fill="#fd79a8" font-size="11" font-weight="bold">MC</text>
+<!-- ATC curve -->
+<path d="M 120 160 Q 210 170 250 145 Q 330 100 380 65" stroke="#00cec9" stroke-width="2.5" fill="none"/>
+<text x="385" y="63" fill="#00cec9" font-size="11" font-weight="bold">ATC</text>
+<!-- Equilibrium point -->
+<circle cx="230" cy="140" r="5" fill="#fdcb6e"/>
+<text x="235" y="130" fill="#fdcb6e" font-size="11" font-weight="bold">Produce here (MR=MC)</text>
+</svg>
+</div>
+<div class="graph-reading">
+• The <span style="color:#6c5ce7">purple HORIZONTAL line</span> = the firm's demand curve. It's FLAT because the firm can sell as much as it wants <strong>at the market price</strong>. Price = Average Revenue = Marginal Revenue. All the same number!<br>
+• The <span style="color:#fd79a8">pink MC curve</span> rises due to diminishing returns.<br>
+• The firm produces where MC crosses the price line (MR=MC) — the <span style="color:#fdcb6e">yellow dot</span>.<br>
+• <strong>Long run:</strong> If firms make large profits, NEW firms enter → supply increases → price falls → profits shrink to zero. So in the long run, P = ATC (just normal profit).
+</div>
+
+<h3>Monopoly — Deep Dive ⚡</h3>
+<div class="analogy">You're the ONLY water company in town. Want water? You HAVE to buy from me. I can set whatever price I want (price maker). But I'm not stupid — if I charge too much, people will just use less water. My demand curve slopes DOWN.</div>
+
+<div class="key-point">
+<strong>KEY DIFFERENCE from perfect competition:</strong><br>
+• In PC: MR = Price (horizontal line)<br>
+• In Monopoly: MR is <strong>BELOW</strong> the Price/Demand curve<br><br>
+<strong>Why?</strong> To sell ONE more unit, the monopolist must <strong>lower the price on ALL units</strong>, not just the extra one. So the extra revenue (MR) is always less than the price.<br><br>
+Think: You sell 10 bottles at £5 = £50. To sell 11, you drop price to £4.50... but that's £4.50 × 11 = £49.50. You gained one sale but lost £0.50 on the other 10! MR = -£0.50 on old units + £4.50 on new unit.
+</div>
+
+<div class="graph-container">
+<svg viewBox="0 0 440 320" width="440">
+<defs><marker id="amon" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="280" x2="410" y2="280" stroke="#7f8c9b" stroke-width="2" marker-end="url(#amon)"/>
+<line x1="70" y1="280" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#amon)"/>
+<text x="240" y="310" fill="#7f8c9b" text-anchor="middle" font-size="13">Quantity</text>
+<text x="22" y="150" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,22,150)">Price / Cost</text>
+<!-- Demand -->
+<line x1="100" y1="40" x2="380" y2="260" stroke="#6c5ce7" stroke-width="2.5"/>
+<text x="385" y="265" fill="#6c5ce7" font-size="12" font-weight="bold">D (AR)</text>
+<!-- MR -->
+<line x1="100" y1="40" x2="240" y2="260" stroke="#fd79a8" stroke-width="2.5"/>
+<text x="245" y="265" fill="#fd79a8" font-size="12" font-weight="bold">MR</text>
+<!-- MC -->
+<path d="M 100 250 Q 170 200 200 160 Q 240 100 350 50" stroke="#00cec9" stroke-width="2.5" fill="none"/>
+<text x="355" y="48" fill="#00cec9" font-size="12" font-weight="bold">MC</text>
+<!-- Profit max point -->
+<circle cx="195" cy="160" r="5" fill="#fdcb6e"/>
+<line x1="195" y1="160" x2="195" y2="280" stroke="#fdcb6e" stroke-width="1.5" stroke-dasharray="4"/>
+<text x="188" y="295" fill="#fdcb6e" font-size="11">Qm</text>
+<!-- Price on demand curve -->
+<circle cx="195" cy="103" r="5" fill="#fdcb6e"/>
+<line x1="70" y1="103" x2="195" y2="103" stroke="#fdcb6e" stroke-width="1.5" stroke-dasharray="4"/>
+<text x="42" y="107" fill="#fdcb6e" font-size="11">Pm</text>
+<!-- Annotations -->
+<text x="210" y="140" fill="#fdcb6e" font-size="10" font-weight="bold">MR=MC here</text>
+<text x="210" y="97" fill="#fdcb6e" font-size="10" font-weight="bold">But charge THIS price (from D curve)</text>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>Step by step:</strong><br>
+1. Find where <span style="color:#fd79a8">MR</span> crosses <span style="color:#00cec9">MC</span> → that's the profit-maximising QUANTITY (Qm)<br>
+2. Go STRAIGHT UP from Qm to the <span style="color:#6c5ce7">Demand curve</span> → that gives the PRICE (Pm)<br>
+3. Notice: the <span style="color:#fd79a8">MR curve</span> is BELOW the <span style="color:#6c5ce7">Demand curve</span> — that's the monopoly thing!<br>
+4. The monopolist charges Pm (high!) and produces Qm (low!) → <strong>less output, higher price than perfect competition</strong> → bad for consumers!<br>
+<strong>Deadweight loss</strong> = the triangle of welfare that's LOST because the monopolist restricts output.
+</div>
+
+<h3>Perfect Competition vs Monopoly — Quick Summary</h3>
+<div class="comparison">
+<div><h4>Perfect Competition ✅</h4>
+<p>P = MC (efficient!)</p>
+<p>Normal profit only (long run)</p>
+<p>Produces at lowest cost</p>
+<p>Good for consumers 😊</p></div>
+<div><h4>Monopoly ❌</h4>
+<p>P > MC (inefficient!)</p>
+<p>Supernormal profit persists</p>
+<p>Restricts output, raises price</p>
+<p>Bad for consumers 😤 (deadweight loss)</p></div>
+</div>
+</div>
+</div>
+
+<!-- TOPIC 5: GAME THEORY -->
+<div class="topic" id="t5">
+<div class="card">
+<h2><span class="emoji">🎮</span> Topic 5: Strategic Rivalry & Game Theory</h2>
+
+<h3>What is an Oligopoly? 🚗</h3>
+<div class="analogy">Imagine a town with only 3 petrol stations. Each one watches what the others do VERY carefully. If Shell drops prices, BP and Esso must respond or lose customers. This "I watch you, you watch me" situation is an <strong>oligopoly</strong> — a market with just a FEW big players.</div>
+<div class="key-point"><strong>Key feature:</strong> Strategic interdependence — your best move depends on what your rivals do. This is what makes oligopoly different from everything else.</div>
+
+<h3>Cartels: When Rivals Team Up 🤝</h3>
+<p>Instead of competing, firms might secretly agree to:</p>
+<ul>
+<li>All charge HIGH prices (no undercutting)</li>
+<li>Each produce a limited amount (restrict supply)</li>
+<li>Share the market between them</li>
+</ul>
+<div class="analogy">It's like if all three petrol stations agreed: "Let's all charge £2/litre. Nobody undercuts. We ALL make fat profits." This is a <strong>cartel</strong> — they act like a monopoly together.</div>
+<p><strong>The problem?</strong> Each firm has a secret temptation to CHEAT. "If I quietly lower MY price to £1.90 while they stay at £2, I'll steal all the customers!" And when everyone thinks this way... the cartel falls apart. 💥</p>
+
+<h3>The Prisoner's Dilemma — THE Most Important Game 🔒</h3>
+<div class="analogy">Two criminals (Nick and Robin) are caught. Police put them in SEPARATE rooms (they can't talk). Each has two choices: STAY SILENT or BETRAY the other.<br><br>
+🤫 If BOTH stay silent → each gets 1 year (best JOINT outcome)<br>
+😈 If one betrays and other is silent → betrayer goes FREE, silent one gets 5 years<br>
+😈😈 If BOTH betray → each gets 3 years (Nash Equilibrium)
+</div>
+
+<table>
+<tr><th colspan="2" rowspan="2" style="background:var(--card)"></th><th colspan="2" style="text-align:center;color:#fd79a8">Robin's Choice</th></tr>
+<tr><th style="text-align:center">🤫 Stay Silent</th><th style="text-align:center">😈 Betray</th></tr>
+<tr><th rowspan="2" style="color:#6c5ce7">Nick's<br>Choice</th><td><strong>🤫 Stay Silent</strong></td>
+<td style="text-align:center;background:rgba(0,184,148,.12)">Nick: 1yr, Robin: 1yr<br><small>😊 Best JOINT outcome</small></td>
+<td style="text-align:center">Nick: 5yrs, Robin: <strong>0yrs</strong><br><small>😈 Robin goes free!</small></td></tr>
+<tr><td><strong>😈 Betray</strong></td>
+<td style="text-align:center">Nick: <strong>0yrs</strong>, Robin: 5yrs<br><small>😈 Nick goes free!</small></td>
+<td style="text-align:center;background:rgba(253,121,168,.12)">Nick: 3yrs, Robin: 3yrs<br><small>⭐ NASH EQUILIBRIUM</small></td></tr>
+</table>
+
+<h3>How to Solve It Step-by-Step 🧮</h3>
+<div class="key-point">
+<strong>Step 1 — Fix Robin's choice and find Nick's best response:</strong><br>
+• If Robin stays silent → Nick can get 1yr (silent) or 0yrs (betray). <strong>Betray is better ✓</strong><br>
+• If Robin betrays → Nick can get 5yrs (silent) or 3yrs (betray). <strong>Betray is better ✓</strong><br>
+Nick's <strong>dominant strategy</strong> = BETRAY (it's best no matter what Robin does!)<br><br>
+
+<strong>Step 2 — Do the SAME for Robin:</strong><br>
+• If Nick stays silent → Robin: 1yr (silent) or 0yrs (betray). <strong>Betray ✓</strong><br>
+• If Nick betrays → Robin: 5yrs (silent) or 3yrs (betray). <strong>Betray ✓</strong><br>
+Robin's <strong>dominant strategy</strong> = BETRAY<br><br>
+
+<strong>Step 3 — Nash Equilibrium:</strong> Both betray → 3 years each ⭐<br>
+<em>(It's NOT the best outcome — they'd prefer 1yr each — but it's the one they end up at because self-interest wins!)</em>
+</div>
+
+<h3>How This Applies to Business 💼</h3>
+<div class="analogy">Replace "Stay Silent" with "Keep Prices High" and "Betray" with "Cut Prices":<br><br>
+• Both keep high prices → both make £50k profit (best joint outcome) 🤝<br>
+• Both cut prices → both make £30k (Nash Equilibrium — worse!) 😤<br>
+• One cuts, other doesn't → price cutter makes £60k, the other gets £20k 😈<br><br>
+Each firm thinks: "I'd make more by cutting prices..." and so BOTH cut. The cartel breaks down.</div>
+
+<h3>Repeated Games & Tit-for-Tat 🔄</h3>
+<p>But what if firms play this game EVERY month (not just once)?</p>
+<div class="key-point">
+<strong>Tit-for-Tat strategy:</strong> "I'll cooperate as long as you do. The moment you cheat, I'll punish you FOREVER by also cheating."<br><br>
+The maths: Cheating gains you £10 ONCE. But then you lose £20 EVERY month forever. Not worth it! So cooperation holds. 🤝<br><br>
+<em>This is why long-term business relationships tend to be more cooperative than one-off deals.</em>
+</div>
+
+<h3>Stackelberg Model (Leader-Follower) 👑</h3>
+<div class="analogy">Sony launched Blu-ray first (via PS3). Toshiba's HD DVD came second. Sony grabbed the market and became the standard. Being FIRST gives you more market share (advantage) but also more risk (what if nobody wanted it?).</div>
+<div class="key-point"><strong>First mover:</strong> More market share, more risk.<br><strong>Follower:</strong> Less market share, but can learn from leader's mistakes. Safer.</div>
+</div>
+</div>
+
+<!-- TOPIC 6: FIRM GROWTH & MARKET FAILURE -->
+<div class="topic" id="t6">
+<div class="card">
+<h2><span class="emoji">🌱</span> Topic 6: Firm Growth & Market Failure</h2>
+
+<h3>Why Do Firms Grow? 🤔</h3>
+<p>Simple: to make MORE MONEY — either by <strong>increasing revenue</strong> or <strong>reducing costs</strong>.</p>
+
+<h3>Three TYPES of Growth</h3>
+<table>
+<tr><th>Type</th><th>What it means</th><th>Analogy</th><th>Example</th></tr>
+<tr><td><strong>Horizontal ↔️</strong></td><td>Buy/merge with a competitor doing the SAME thing</td><td>You own a coffee shop and buy ANOTHER coffee shop</td><td>Facebook buying Instagram</td></tr>
+<tr><td><strong>Vertical ↕️</strong></td><td>Expand UP or DOWN the supply chain</td><td>Your coffee shop starts ROASTING its own beans (making the input yourself)</td><td>Tesla making its own batteries</td></tr>
+<tr><td><strong>Diversified 🌈</strong></td><td>Enter a completely DIFFERENT market</td><td>Your coffee shop starts selling clothing</td><td>Amazon: books → cloud computing → groceries</td></tr>
+</table>
+
+<h3>Benefits vs Risks of Growth</h3>
+<div class="comparison">
+<div><h4>✅ Benefits</h4>
+<ul>
+<li>Economies of scale (cheaper per unit)</li>
+<li>More market power</li>
+<li>Diversification reduces risk</li>
+<li>Better access to finance</li>
+</ul></div>
+<div><h4>❌ Risks</h4>
+<ul>
+<li>Diseconomies of scale (too big = inefficient)</li>
+<li>Culture clash in mergers</li>
+<li>Loss of focus</li>
+<li>Integration difficulties</li>
+</ul></div>
+</div>
+
+<h3>Market Failure: When the Free Market Goes Wrong 🚫</h3>
+<div class="analogy">The free market is usually great — like an invisible hand guiding resources. But sometimes that hand makes mistakes. Factories pollute rivers, nobody wants to pay for streetlights, and monopolies charge too much. These are cases where the market FAILS to give society the best outcome.</div>
+
+<h3>The Four Types of Market Failure</h3>
+
+<p><strong>1. Market Power (Monopoly) ⚡</strong></p>
+<p>When ONE firm has too much power → charges too much, produces too little. We covered this in Topic 4!</p>
+
+<p><strong>2. Public Goods 🏛️</strong></p>
+<div class="analogy">Streetlights benefit EVERYONE on the street. But would YOU pay for a streetlight? You'd think: "Someone else will pay for it, and I'll enjoy it for free." But if EVERYONE thinks this way, nobody pays, and no streetlight gets built! This is the <strong>free-rider problem</strong>.</div>
+<div class="key-point">
+<strong>Public goods have two properties:</strong><br>
+• <strong>Non-rival:</strong> One person using it doesn't reduce it for others (my using the streetlight doesn't dim it for you)<br>
+• <strong>Non-excludable:</strong> You can't stop people from using it (you can't turn off the streetlight for non-payers)<br><br>
+<strong>Solution:</strong> Government provides them and pays through TAXES.
+</div>
+
+<table>
+<tr><th></th><th>Rival</th><th>Non-Rival</th></tr>
+<tr><td><strong>Excludable</strong></td><td>🍞 <strong>Private Good</strong> (bread, clothes)</td><td>📺 <strong>Club Good</strong> (Netflix, gym)</td></tr>
+<tr><td><strong>Non-Excludable</strong></td><td>🐟 <strong>Common Resource</strong> (fish stocks, clean air)</td><td>🛡️ <strong>Public Good</strong> (defence, streetlights)</td></tr>
+</table>
+
+<p><strong>3. Externalities 🌫️</strong></p>
+<div class="analogy">You drive your car → you benefit (you get to work). But your exhaust pollutes the air for EVERYONE. That's a <strong>negative externality</strong> — a cost imposed on others who had NO say in your decision.<br><br>
+Now flip it: You get vaccinated → you're protected, but you ALSO protect everyone around you by not spreading disease. That's a <strong>positive externality</strong> — a benefit to others for free!</div>
+
+<div class="formula-box">
+<strong>Marginal Social Cost = Marginal Private Cost + Marginal External Cost</strong><br>
+<strong>Marginal Social Benefit = Marginal Private Benefit + Marginal External Benefit</strong>
+</div>
+
+<div class="graph-container">
+<svg viewBox="0 0 440 300" width="440">
+<defs><marker id="ax" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#7f8c9b"/></marker></defs>
+<line x1="70" y1="250" x2="410" y2="250" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ax)"/>
+<line x1="70" y1="250" x2="70" y2="20" stroke="#7f8c9b" stroke-width="2" marker-end="url(#ax)"/>
+<text x="240" y="280" fill="#7f8c9b" text-anchor="middle" font-size="12">Quantity</text>
+<text x="30" y="140" fill="#7f8c9b" text-anchor="middle" font-size="12" transform="rotate(-90,30,140)">Cost / Benefit</text>
+<line x1="100" y1="220" x2="370" y2="60" stroke="#6c5ce7" stroke-width="2.5"/>
+<text x="375" y="58" fill="#6c5ce7" font-size="11">MSC (includes pollution)</text>
+<line x1="120" y1="220" x2="370" y2="100" stroke="#00cec9" stroke-width="2.5"/>
+<text x="375" y="98" fill="#00cec9" font-size="11">MPC (firm's cost only)</text>
+<line x1="100" y1="40" x2="370" y2="230" stroke="#fd79a8" stroke-width="2.5"/>
+<text x="375" y="228" fill="#fd79a8" font-size="11">Demand (MPB)</text>
+<circle cx="290" cy="160" r="5" fill="#e74c3c"/>
+<text x="296" y="155" fill="#e74c3c" font-size="10" font-weight="bold">Private Eq. (too much!)</text>
+<circle cx="235" cy="138" r="5" fill="#00b894"/>
+<text x="145" y="132" fill="#00b894" font-size="10" font-weight="bold">Social Eq. (ideal)</text>
+</svg>
+</div>
+<div class="graph-reading">
+<strong>Negative externality (e.g., pollution):</strong><br>
+• <span style="color:#00cec9">Teal line (MPC)</span> = what the firm pays (ignoring pollution)<br>
+• <span style="color:#6c5ce7">Purple line (MSC)</span> = true cost to society (firm's cost + pollution damage). It's HIGHER!<br>
+• The firm produces at the <span style="color:#e74c3c">red dot</span> (too much — they ignore the pollution cost)<br>
+• Society WANTS the <span style="color:#00b894">green dot</span> (less production)<br>
+• Gap between them = <strong>overproduction</strong> = welfare loss<br>
+• <strong>Fix:</strong> Tax the polluter → raises their costs to MSC → output falls to the social optimum ✅
+</div>
+
+<div class="comparison">
+<div><h4>Negative Externality 🏭</h4>
+<p>MSC > MPC → Market <strong>OVER</strong>-produces</p>
+<p>Fix: <strong>TAX</strong> (make polluters pay)</p>
+<p>E.g., carbon tax on fuel</p></div>
+<div><h4>Positive Externality 🎓</h4>
+<p>MSB > MPB → Market <strong>UNDER</strong>-produces</p>
+<p>Fix: <strong>SUBSIDISE</strong> (encourage more)</p>
+<p>E.g., free vaccines, education funding</p></div>
+</div>
+
+<p><strong>4. Asymmetric Information 🕵️</strong></p>
+<div class="analogy">You're buying a used car. The seller KNOWS the car has engine problems, but you don't. The seller has more information than you. This unfair advantage distorts the market. Fix: regulations, guarantees, consumer protection laws.</div>
+
+<div class="tip">Don't forget <strong>government failure</strong>! Government intervention can ALSO go wrong — politicians pursue their own interests, bureaucracy creates waste, and they may lack the right information to fix the problem.</div>
+</div>
+</div>
+
+<!-- FORMULA CHEAT SHEET -->
+<div class="topic" id="formulas">
+<div class="card">
+<h2><span class="emoji">📐</span> Formula & Concept Cheat Sheet</h2>
+<p style="color:var(--accent3);font-weight:600">🖨️ Print this or keep it open during the exam!</p>
+
+<h3>Elasticity Formulas</h3>
+<div class="cheat-sheet">
+<p><strong>% Change</strong> = [(New − Old) ÷ Old] × 100</p>
+<p><strong>PED</strong> = %ΔQ ÷ %ΔP → |PED| > 1 = Elastic | < 1 = Inelastic</p>
+<p><strong>Income Elasticity</strong> = %ΔQ ÷ %ΔIncome → Positive = normal good | Negative = inferior</p>
+<p><strong>Cross Elasticity</strong> = %ΔQ(A) ÷ %ΔP(B) → Positive = substitutes | Negative = complements</p>
+</div>
+
+<h3>Revenue Decision Rule</h3>
+<div class="cheat-sheet">
+<p>Elastic (|PED|>1): <strong>LOWER price → revenue UP</strong></p>
+<p>Inelastic (|PED|<1): <strong>RAISE price → revenue UP</strong></p>
+</div>
+
+<h3>Cost Formulas</h3>
+<div class="cheat-sheet">
+<p><strong>TC</strong> = FC + VC</p>
+<p><strong>ATC</strong> = TC ÷ Q &nbsp; <strong>AVC</strong> = VC ÷ Q &nbsp; <strong>AFC</strong> = FC ÷ Q</p>
+<p><strong>MC</strong> = ΔTC ÷ ΔQ</p>
+<p><strong>Profit</strong> = TR − TC = (P × Q) − TC</p>
+</div>
+
+<h3>Equilibrium</h3>
+<div class="cheat-sheet">
+<p><strong>Equilibrium:</strong> Set Q<sub>D</sub> = Q<sub>S</sub>, solve for P*, plug back for Q*</p>
+<p><strong>Consumer Surplus</strong> = WTP − Price Paid = ½ × base × height (triangle)</p>
+<p><strong>Producer Surplus</strong> = Price Received − Min Acceptable = ½ × base × height</p>
+<p><strong>Willingness to Pay</strong> = Price + Consumer Surplus</p>
+</div>
+
+<h3>Profit Max & Market Structures</h3>
+<div class="cheat-sheet">
+<p><strong>ALL firms:</strong> MR = MC</p>
+<p><strong>Perfect Comp:</strong> P = AR = MR (flat demand). Long run: P = ATC (zero econ profit)</p>
+<p><strong>Monopoly:</strong> MR < P. Restricts output. P > MC. Supernormal profit persists.</p>
+</div>
+
+<h3>Game Theory</h3>
+<div class="cheat-sheet">
+<p><strong>Dominant Strategy:</strong> Best choice NO MATTER what the other player does</p>
+<p><strong>Nash Equilibrium:</strong> Both players choosing best response to each other. No one wants to change.</p>
+<p><strong>How to find it:</strong> For each player, fix opponent's choice and check which row/column gives the better payoff. Mark with ✓. Cell with two ✓'s = Nash Equilibrium.</p>
+</div>
+
+<h3>Externalities</h3>
+<div class="cheat-sheet">
+<p><strong>MSC = MPC + MEC</strong> | <strong>MSB = MPB + MEB</strong></p>
+<p>Negative externality → overproduction → tax</p>
+<p>Positive externality → underproduction → subsidy</p>
+</div>
+
+<h3>Government Intervention</h3>
+<div class="cheat-sheet">
+<p><strong>Price Floor</strong> (min price, ABOVE eq.) → creates SURPLUS</p>
+<p><strong>Price Ceiling</strong> (max price, BELOW eq.) → creates SHORTAGE</p>
+<p><strong>Tax:</strong> Shifts supply LEFT → higher price, lower quantity. Inelastic side bears more burden.</p>
+</div>
+
+<h3>Key Definitions</h3>
+<div class="cheat-sheet">
+<p><strong>Scarcity:</strong> Unlimited wants, limited resources</p>
+<p><strong>Ceteris paribus:</strong> "All other things being equal"</p>
+<p><strong>Normal profit:</strong> Minimum to keep firm in business (included in costs!)</p>
+<p><strong>Supernormal profit:</strong> Above normal. TR > TC (including normal profit)</p>
+<p><strong>Deadweight loss:</strong> Lost welfare from market inefficiency</p>
+<p><strong>MES:</strong> Minimum Efficient Scale = lowest point on LRAC</p>
+<p><strong>Free rider:</strong> Someone who enjoys benefits without paying</p>
+</div>
+</div>
+</div>
+
+<!-- PRACTICE QUESTIONS -->
+<div class="topic" id="practice">
+<div class="card">
+<h2><span class="emoji">✏️</span> Practice Questions (Exam Style!)</h2>
+<p>Try to answer BEFORE clicking "Show Answer". These come directly from your worksheets and Assessment Surgery.</p>
+
+<div class="quiz-q">
+<h4>Q1: Elasticity (from Assessment Surgery)</h4>
+<p>"I cannot eat electricity, but after the enormous increase in the price of energy, I have cut back on how much I spend on food."</p>
+<p>(A) What do you infer about the price elasticity of demand for electricity?</p>
+<p>(B) What is the sign of the cross-price elasticity of demand for food with respect to the price of electricity?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>(A)</strong> Electricity is <strong>price INELASTIC</strong>. Despite the enormous price increase, the person did NOT cut back on electricity — they cut back on food instead. Electricity is a necessity with no easy substitute.</p>
+<p><strong>(B)</strong> The sign is <strong>NEGATIVE</strong>. Price of electricity ⬆️ → quantity of food demanded ⬇️. Negative cross-elasticity = they behave like <strong>complements</strong> (spending more on one squeezes the budget for the other).</p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q2: Income Elasticity</h4>
+<p>A 4% increase in income leads to a 1% increase in quantity purchased. Income elasticity? Is it inferior, necessity, or luxury?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>Income Elasticity</strong> = %ΔQ ÷ %ΔIncome = 1% ÷ 4% = <strong>0.25</strong></p>
+<p>It's <strong>positive</strong> → normal good (not inferior). It's <strong>less than 1</strong> → it's a <strong>necessity</strong>.</p>
+<p><em>Think: you buy slightly more bread when your income rises, but not proportionally more. You don't suddenly need 4× more bread!</em></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q3: Cross-Price Elasticity</h4>
+<p>Price of Y decreases by 12%, quantity of X sold increases by 6%. Cross-price elasticity? How are X and Y related?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>Cross Elasticity</strong> = %ΔQ(X) ÷ %ΔP(Y) = +6% ÷ −12% = <strong>−0.5</strong></p>
+<p>Negative → X and Y are <strong>COMPLEMENTS</strong></p>
+<p><em>Think: Y got cheaper → people bought more Y → they also bought more X (because X and Y go together, like printers and ink).</em></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q4: Consumer Surplus</h4>
+<p>David bought wine for £150 and received consumer surplus of £30. What was his willingness to pay?</p>
+<p>A. £151 &nbsp; B. £180 &nbsp; C. £155 &nbsp; D. £150</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>B. £180</strong></p>
+<p>Consumer Surplus = WTP − Price ➜ £30 = WTP − £150 ➜ WTP = <strong>£180</strong></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q5: Price Floor</h4>
+<p>Government imposes a binding price floor on cheese (because farmers are earning too little). Is there a shortage or surplus?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p>A binding price floor is set <strong>ABOVE</strong> equilibrium. At this higher price:</p>
+<p>🏭 Producers: "Great price! Let me make MORE cheese!" → supply ⬆️</p>
+<p>🛒 Consumers: "Too expensive, I'll buy less." → demand ⬇️</p>
+<p>Result: <strong>SURPLUS</strong> (mountains of unsold cheese 🧀🧀🧀)</p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q6: Tax Effectiveness</h4>
+<p>Government taxes fuel £0.50/litre. If demand were MORE elastic, would the tax be more or less effective at reducing fuel consumption?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>MORE effective</strong> ✅</p>
+<p>Elastic demand = consumers are VERY responsive to price changes. Tax raises the price → elastic consumers cut back significantly on fuel → bigger reduction in consumption → better for emission targets.</p>
+<p><em>Think: inelastic consumers shrug at the tax ("I need my car"). Elastic consumers react ("I'll take the bus!").</em></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q7: Game Theory — Should Little Kona Enter?</h4>
+<p>Big Brew threatens: "If you enter, we'll set a low price." Should Little Kona believe this threat?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>No!</strong> The threat is <strong>NOT credible</strong>.</p>
+<p>Once Little Kona has ALREADY entered, Big Brew must choose between high price (makes decent profit) and low price (hurts both of them). Rationally, Big Brew would choose the high price because it pays better AFTER entry.</p>
+<p>The threat was a bluff. <strong>Little Kona should enter</strong>.</p>
+<p><em>Think: "If I jump in the pool, will the bully really jump in after me just to splash me? Nah, he'd get wet too."</em></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q8: Consumer Surplus Calculation</h4>
+<p>Demand: Q<sub>D</sub> = 10000 − 1000P. How much does consumer surplus fall if price rises from £1 to £2?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>Step 1:</strong> Find choke price (where Q=0): 10000 = 1000P → P = <strong>£10</strong></p>
+<p><strong>Step 2:</strong> At P=£1: Q = 10000−1000 = 9000. CS = ½ × 9000 × (10−1) = <strong>£40,500</strong></p>
+<p><strong>Step 3:</strong> At P=£2: Q = 10000−2000 = 8000. CS = ½ × 8000 × (10−2) = <strong>£32,000</strong></p>
+<p><strong>Step 4:</strong> Fall = £40,500 − £32,000 = <strong>£8,500</strong></p>
+</div>
+</div>
+
+<div class="quiz-q">
+<h4>Q9: Perfect Competition vs Monopoly</h4>
+<p>Why does a monopolist charge more and produce less than a perfectly competitive market?</p>
+<button class="reveal-btn" onclick="toggleAnswer(this)">Show Answer</button>
+<div class="answer">
+<p><strong>In perfect competition:</strong> Many firms → price = MC → efficient. Nobody has power to raise prices.</p>
+<p><strong>In monopoly:</strong> ONE firm faces the whole market demand. To sell more, it must lower the price on ALL units, so MR < P. The monopolist maximises profit at MR=MC, which gives a LOWER quantity. Then it charges the HIGHER price from the demand curve.</p>
+<p>Result: less output + higher price = <strong>deadweight loss</strong> to society.</p>
+<p><em>Think: a competitive farmer says "I'll sell wheat at the market price." A monopolist says "Want water? Pay MY price or go thirsty." 💧</em></p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function showTopic(id){
+document.querySelectorAll('.topic').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+event.target.classList.add('active');
+const topics=['overview','graphs101','t1','t2','t3','t4','t5','t6','formulas','practice'];
+const idx=topics.indexOf(id);
+document.getElementById('progress').style.width=((idx+1)/topics.length*100)+'%';
+window.scrollTo({top:document.getElementById('topnav').offsetTop-10,behavior:'smooth'});
+}
+function toggleAnswer(btn){
+const ans=btn.nextElementSibling;
+ans.classList.toggle('show');
+btn.textContent=ans.classList.contains('show')?'Hide Answer':'Show Answer';
+}
+</script>
+</body>
+</html>
